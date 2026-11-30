@@ -46,4 +46,7 @@ fi
 mkdir "$puzzle"
 cp template/* "$puzzle"
 
+# Add puzzle heading and link
+printf "# %d Day %d\n\n[Puzzle](%s)\n" "$year" "$day" "$url" >> "$puzzle/puzzle.md"
+
 echo "The new puzzle folder $puzzle has been created!"
