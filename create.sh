@@ -1,5 +1,5 @@
 #!/bin/bash
-# This creates the folder for the latest unlocked puzzle with the template
+# This creates the folder for the next unlocked puzzle with the template
 
 set -e
 cd "$(dirname "$0")"
@@ -20,10 +20,15 @@ if [ "$now" -lt "$start" ]; then
 fi
 
 # Latest unlocked day
-day=$(( (now - start) / 86400 + 1 ))
-puzzle=$(printf "%s/day-%02d" "$year" "$day")
+latest=$(( (now - start) / 86400 + 1 ))
 
-if [ -d "$puzzle" ]; then
+# Next day without a folder
+for (( day = 1; ; day++ )); do
+	puzzle=$(printf "%s/day-%02d" "$year" "$day")
+	[ -d "$puzzle" ] || break
+done
+
+if [ "$day" -gt "$latest" ]; then
 	echo "No new puzzles."
 	exit
 fi
